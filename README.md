@@ -46,29 +46,28 @@ RevaVerse is a **mobile-first campus route finder** for **REVA University** (Ruk
 
 ```text
 src/
-├── App.tsx                     # Root state (fromId, toId, selectedStation, legendOpen) & route memoization
+├── App.tsx                     # Root state (stations, routes, speedPreset, LocationManager) & memoized routing
 ├── main.tsx                    # React entry point
 ├── types/
-│   └── campus.ts               # Core TypeScript interfaces (Station, Edge, RouteStep, RouteResult)
+│   └── campus.ts               # Core TypeScript types (Station, Edge, RouteResult, WalkingSpeedPreset, etc.)
 ├── data/
-│   └── campusNetwork.ts        # 4 corridors, 23 stations, 27 walkway edges, and 6 popular spots
+│   └── campusNetwork.ts        # Campus corridors, stations, walkway edges, intersections & building footprints
 ├── utils/
-│   ├── distance.ts             # Haversine great-circle distance & 1.3 m/s walking time helpers
+│   ├── distance.ts             # Haversine distance, polygon checks & walking speed presets (1.0 / 1.3 / 1.6 m/s)
 │   ├── distance.test.ts        # Unit tests for Haversine and walking duration calculations
-│   ├── dijkstra.ts             # Min-heap Dijkstra route finder over (station, line) states
-│   └── dijkstra.test.ts        # Unit tests for shortest path, tie-breaking, and edge cases
+│   ├── dijkstra.ts             # Multi-route Dijkstra finder over (station, line) states with alternative paths
+│   ├── dijkstra.test.ts        # Unit tests for shortest path, alternatives, tie-breaking, and edge cases
+│   ├── locationManager.ts      # Campus bounds validation, localStorage persistence & dynamic edge builder
+│   ├── locationManager.test.ts # Unit tests for managed stations & dynamic edge generation
+│   └── stationIcons.ts         # Semantic station category & icon metadata mapping
 └── components/
-    ├── MetroMap.tsx            # Leaflet + OSM map, active/inactive polylines, station markers, zoom controls
-    ├── RoutePlannerBar.tsx     # Floating From/To search bar, swap button, and quick destination chips
-    ├── LineLegend.tsx          # Toggleable 4-line campus corridor legend
-    └── RouteSheet.tsx          # Bottom sheet for station quick-actions & expandable step-by-step directions
+    ├── MetroMap.tsx            # Leaflet + OSM map, active/alternative routes, footprints, markers & zoom controls
+    ├── RoutePlannerBar.tsx     # Floating From/To search bar, swap/clear buttons, and quick destination chips
+    ├── LineLegend.tsx          # Toggleable campus corridor legend
+    ├── RouteSheet.tsx          # Bottom sheet for route alternatives, speed presets & turn-by-turn directions
+    ├── LocationManager.tsx     # Admin panel to add, edit, or pick campus stations & entrances on the map
+    └── CategoryIconSvg.tsx     # SVG icons for campus station categories
 ```
-
-### Campus Corridors
-- **Blue Line:** Academic Spine (`Main Gate → Blocks → Green Park`)
-- **Green Line:** Central Quad (`Temple → Saugandhika → Library → RBS`)
-- **Amber Line:** Sports, Food Court & Hostels
-- **Purple Line:** East Campus & Wellness (`Library → Food Court → Health Centre`)
 
 ---
 
